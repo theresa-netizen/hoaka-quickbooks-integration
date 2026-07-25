@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — Hoaka QuickBooks Harness</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+         max-width: 44rem; margin: 0 auto; padding: 2.5rem 1.25rem 5rem; }
+  h1 { font-size: 1.8rem; margin-bottom: .25rem; }
+  h2 { font-size: 1.15rem; margin-top: 2.25rem; }
+  .meta { color: #666; font-size: .9rem; margin-bottom: 2rem; }
+  ul { padding-left: 1.25rem; }
+  li { margin: .35rem 0; }
+  code { font-size: .9em; padding: .1em .35em; border-radius: 3px; background: rgba(127,127,127,.15); }
+  @media (prefers-color-scheme: dark) { .meta { color: #999; } }
+</style>
+</head>
+<body>
+
+<h1>Privacy Policy</h1>
+<p class="meta">
+  Hoaka QuickBooks Harness &middot; Hoaka Hawaii Holdings LLC<br>
+  Last updated 24 July 2026
+</p>
+
+<h2>What this application is</h2>
+<p>
+  The Hoaka QuickBooks Harness ("the Application") is a private, internal tool built
+  and operated by Hoaka Hawaii Holdings LLC ("we", "us") for the sole purpose of
+  accessing and managing our own QuickBooks Online company data. It is not offered
+  to, sold to, or made available to any other person or organization, and it is not
+  published on the Intuit App Store or any other marketplace.
+</p>
+<p>
+  The Application runs locally on company-owned workstations. There is no hosted
+  service, no server component, and no multi-tenant infrastructure.
+</p>
+
+<h2>Whose data is involved</h2>
+<p>
+  The only QuickBooks company the Application connects to is our own. The data it
+  reads therefore consists of our own accounting records — which include the names,
+  addresses, and billing details of our vendors and customers as they already exist
+  in our QuickBooks company file.
+</p>
+<p>
+  We do not obtain data from any other QuickBooks company, and no third party
+  authorizes the Application against their data.
+</p>
+
+<h2>What the Application accesses</h2>
+<p>
+  The Application requests a single OAuth scope,
+  <code>com.intuit.quickbooks.accounting</code>. It does not request access to
+  payments, payroll, or any other Intuit service.
+</p>
+<p>Within that scope it reads and writes accounting records including invoices,
+  bills, vendors, customers, expenses, and reimbursable charges.</p>
+
+<h2>What is stored, and where</h2>
+<p>Only two things are written to disk, both on the local workstation:</p>
+<ul>
+  <li><strong>OAuth tokens.</strong> The access and refresh tokens issued by Intuit,
+      stored in a local file with restricted permissions, excluded from version
+      control, and never transmitted anywhere other than back to Intuit.</li>
+  <li><strong>A request log.</strong> Metadata about each API call — timestamp, HTTP
+      method, endpoint, query text, response status, Intuit transaction id, and
+      duration. Query text may contain vendor or customer names where they appear in
+      a search filter. Response bodies are never written to the log, and neither are
+      tokens.</li>
+</ul>
+<p>
+  The Application does not maintain a cache or copy of QuickBooks records. Data
+  fetched from Intuit is held in memory for the duration of a command and then
+  discarded.
+</p>
+
+<h2>What is not done with the data</h2>
+<ul>
+  <li>No data is sold, rented, or licensed to anyone.</li>
+  <li>No data is shared with any third party, service, or subprocessor.</li>
+  <li>No analytics, telemetry, advertising, or tracking of any kind is collected.</li>
+  <li>No data is transmitted to any destination other than Intuit's own API endpoints.</li>
+  <li>No data is used to train machine learning models.</li>
+</ul>
+
+<h2>Security</h2>
+<ul>
+  <li>All communication with Intuit uses HTTPS.</li>
+  <li>Authorization uses the OAuth 2.0 authorization code flow with a CSRF state
+      parameter; credentials are never embedded in the Application's source code.</li>
+  <li>Client credentials are held in a local environment file excluded from version
+      control.</li>
+  <li>Access to the workstation is restricted to authorized company personnel.</li>
+  <li>Refresh tokens can be revoked at any time, either from within the Application
+      or from the Intuit developer portal.</li>
+</ul>
+
+<h2>Retention and deletion</h2>
+<p>
+  Tokens are retained only while the integration is in active use and are deleted
+  when access is revoked. Request logs are retained for troubleshooting and may be
+  deleted at any time without affecting the Application. Because the Application
+  keeps no copy of QuickBooks records, deleting it removes all associated local data.
+</p>
+
+<h2>Changes to this policy</h2>
+<p>
+  Because the Application is internal and has no external users, changes to this
+  policy will be reflected by updating this page and its revision date.
+</p>
+
+<h2>Contact</h2>
+<p>
+  Questions about this policy may be directed to
+  <a href="mailto:theresa@hoaka.com">theresa@hoaka.com</a>.
+</p>
+
+</body>
+</html>
