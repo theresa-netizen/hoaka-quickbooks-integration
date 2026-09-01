@@ -66,11 +66,16 @@
       stored in a local file with restricted permissions, excluded from version
       control, and never transmitted anywhere other than back to Intuit.</li>
   <li><strong>A request log.</strong> Metadata about each API call — timestamp, HTTP
-      method, endpoint, query text, response status, Intuit transaction id, and
-      duration. Query text may contain vendor or customer names where they appear in
-      a search filter. Response bodies are never written to the log, and neither are
-      tokens.</li>
+      method, endpoint, response status, Intuit transaction id, and duration, plus
+      the structural shape of any query. Literal values inside a query are replaced
+      with a placeholder before the entry is written, so names, dates, and
+      identifiers used as search terms are not recorded. Request bodies, response
+      bodies, and access tokens are never written to the log.</li>
 </ul>
+<p>
+  The effect is that no customer or vendor data is written to disk by the
+  Application.
+</p>
 <p>
   The Application does not maintain a cache or copy of QuickBooks records. Data
   fetched from Intuit is held in memory for the duration of a command and then
